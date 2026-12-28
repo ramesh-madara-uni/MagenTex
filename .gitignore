@@ -1,0 +1,24 @@
+.build/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Non-application project assets & research files
+items/
+research_proporsal_sources/
+
+# Stray LaTeX build artifacts (outside .build/)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+*.synctex

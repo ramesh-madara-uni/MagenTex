@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LaTeX Live Preview</title>
+  <style>
+    :root {
+      --bg-canvas-light: #e7e9ee;
+      --bg-canvas-dark: #14171c;
+      --bg-surface-light: #ffffff;
+      --bg-surface-dark: #1e232b;
+      --bg-elevated-light: #f4f5f8;
+      --bg-elevated-dark: #272d38;
+      --border-light: #d2d7e0;
+      --border-dark: #353c48;
+      --text-primary-light: #181c24;
+      --text-primary-dark: #eef1f6;
+      --text-secondary-light: #525b6c;
+      --text-secondary-dark: #a6b0c0;
+      --accent-light: #1d4ed8;
+      --accent-dark: #60a5fa;
+      --accent-hover-light: #1e40af;
+      --accent-hover-dark: #93c5fd;
+      --accent-text-light: #ffffff;
+      --accent-text-dark: #0f172a;
+      --ok-bg-light: #e8f6ee;
+      --ok-bg-dark: #143323;
+      --ok-fg-light: #116638;
+      --ok-fg-dark: #6ee7a8;
+      --warn-bg-light: #fef6e4;
+      --warn-bg-dark: #3a2b10;
+      --warn-fg-light: #8f5600;
+      --warn-fg-dark: #fcd34d;
+      --err-bg-light: #feecec;
+      --err-bg-dark: #3b171b;
+      --err-fg-light: #9e1c24;
+      --err-fg-dark: #fca5a5;
+      --err-border-light: #f3b8bc;
+      --err-border-dark: #7a2c34;
+      --scrollbar-track-light: #dfe3ea;
+      --scrollbar-track-dark: #1a1e25;
+      --scrollbar-thumb-light: #828b9c;
+      --scrollbar-thumb-dark: #626b7c;
+      --shadow-light: 0 2px 10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      --shadow-dark: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+      --bg-canvas: var(--bg-canvas-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-elevated: var(--bg-elevated-light);
+      --border: var(--border-light);
+      --text-primary: var(--text-primary-light);
+      --text-secondary: var(--text-secondary-light);
+      --accent: var(--accent-light);
+      --accent-hover: var(--accent-hover-light);
+      --accent-text: var(--accent-text-light);
+      --ok-bg: var(--ok-bg-light);
+      --ok-fg: var(--ok-fg-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-fg: var(--warn-fg-light);
+      --err-bg: var(--err-bg-light);
+      --err-fg: var(--err-fg-light);
+      --err-border: var(--err-border-light);
+      --scrollbar-track: var(--scrollbar-track-light);
+      --scrollbar-thumb: var(--scrollbar-thumb-light);
+      --page-shadow: var(--shadow-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: var(--bg-canvas-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-elevated: var(--bg-elevated-dark);
+        --border: var(--border-dark);
+        --text-primary: var(--text-primary-dark);
+        --text-secondary: var(--text-secondary-dark);
+        --accent: var(--accent-dark);
+        --accent-hover: var(--accent-hover-dark);
+        --accent-text: var(--accent-text-dark);
+        --ok-bg: var(--ok-bg-dark);
+        --ok-fg: var(--ok-fg-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-fg: var(--warn-fg-dark);
+        --err-bg: var(--err-bg-dark);
+        --err-fg: var(--err-fg-dark);
+        --err-border: var(--err-border-dark);
+        --scrollbar-track: var(--scrollbar-track-dark);
+        --scrollbar-thumb: var(--scrollbar-thumb-dark);
+        --page-shadow: var(--shadow-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+        --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+        --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+        --ok-fg: light-dark(var(--ok-fg-light), var(--ok-fg-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-fg: light-dark(var(--warn-fg-light), var(--warn-fg-dark));
+        --err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
+        --err-fg: light-dark(var(--err-fg-light), var(--err-fg-dark));
+        --err-border: light-dark(var(--err-border-light), var(--err-border-dark));
+        --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+        --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      block-size: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      block-size: 100dvh;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--bg-surface);
+      border-block-end: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-inline-size: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .doc-badge .dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .doc-badge[data-state="idle"],
+    .doc-badge[data-state="reconnecting"] {
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .doc-badge[data-state="compiling"] {
+      background-color: var(--warn-bg);
+      color: var(--warn-fg);
+      border-color: currentColor;
+    }
+
+    .doc-badge[data-state="ok"] {
+      background-color: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: transparent;
+    }
+
+    .doc-badge[data-state="error"] {
+      background-color: var(--err-bg);
+      color: var(--err-fg);
+      border-color: var(--err-border);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .doc-badge[data-state="compiling"] .dot {
+        animation: pulse 1s ease-in-out infinite;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .page-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .toolbar [role="separator"] {
+      inline-size: 0;
+      block-size: 1.4rem;
+      margin-inline: 0.25rem;
+      border-inline-start: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-inline-size: 2rem;
+      min-block-size: 2rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      padding-inline: 0.4rem;
+    }
+
+    .btn-zoom {
+      min-inline-size: 3.4rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn[aria-pressed="true"] {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) {
+      .btn:not([aria-disabled="true"]):hover {
+        background-color: var(--bg-elevated);
+      }
+      .btn-primary:not([aria-disabled="true"]):hover {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn {
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .btn {
+        min-inline-size: 2.75rem;
+        min-block-size: 2.75rem;
+      }
+    }
+
+    :where(button, a, pre):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .viewer {
+      position: relative;
+      overflow: auto;
+      padding: 1.5rem 1rem 2.5rem;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      .viewer {
+        scrollbar-width: auto;
+      }
+      .viewer::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      .viewer::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 6px;
+      }
+      .viewer::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+    }
+
+    .pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      min-block-size: 100%;
+    }
+
+    .page-frame {
+      position: relative;
+      background-color: #ffffff;
+      box-shadow: var(--page-shadow);
+      line-height: 0;
+      flex-shrink: 0;
+    }
+
+    .page-frame canvas {
+      display: block;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-block-size: 60vh;
+      max-inline-size: 34rem;
+      margin-inline: auto;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .empty-state code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .error-banner {
+      border-block-start: 2px solid var(--err-border);
+      background-color: var(--err-bg);
+      color: var(--err-fg);
+      z-index: 30;
+    }
+
+    .error-banner[hidden] {
+      display: none;
+    }
+
+    .error-banner-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .error-summary {
+      flex: 1 1 16rem;
+      min-inline-size: 0;
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .error-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .error-banner .btn {
+      background-color: var(--bg-surface);
+      border-color: var(--err-border);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      min-block-size: 1.85rem;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .error-body {
+      padding: 0 1rem 0.75rem;
+    }
+
+    .error-body[hidden] {
+      display: none;
+    }
+
+    .error-log {
+      color-scheme: dark;
+      accent-color: var(--accent-dark);
+      scrollbar-color: var(--scrollbar-thumb-dark) var(--scrollbar-track-dark);
+      margin: 0;
+      padding: 0.75rem 0.9rem;
+      max-block-size: min(32vh, 18rem);
+      overflow: auto;
+      border-radius: 0.45rem;
+      border: 1px solid var(--err-border);
+      background-color: #111419;
+      color: #f3f4f6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (forced-colors: active) {
+      .btn[aria-pressed="true"] {
+        border-color: Highlight;
+        outline: 2px solid Highlight;
+        color: ButtonText;
+      }
+      .doc-badge,
+      .error-banner,
+      .page-frame {
+        border: 1px solid CanvasText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="brand-title" id="doc-title">main.tex</h1>
+        <span class="doc-badge" id="status-badge" data-state="idle">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">Connecting</span>
+        </span>
+        <span class="page-meta" id="page-indicator" aria-label="Current page"></span>
+      </div>
+
+      <div class="toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Document controls" aria-controls="viewer">
+        <div class="toolbar-group" role="group" aria-label="Zoom">
+          <button type="button" class="btn btn-icon" id="zoom-out" aria-label="Zoom out" title="Zoom out (Ctrl -)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-zoom" id="zoom-reset" aria-label="Reset zoom to 100%" title="Reset zoom (Ctrl 0)">100%</button>
+          <button type="button" class="btn btn-icon" id="zoom-in" aria-label="Zoom in" title="Zoom in (Ctrl +)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <button type="button" class="btn" id="fit-width" aria-pressed="true" title="Toggle fit width">Fit width</button>
+        </div>
+
+        <span role="separator" aria-orientation="vertical"></span>
+
+        <div class="toolbar-group" role="group" aria-label="Document actions">
+          <button type="button" class="btn" id="recompile-btn" title="Recompile document">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+            <span>Recompile</span>
+          </button>
+          <a class="btn btn-primary" id="export-link" href="/export" download="document.pdf" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 21h14"/>
+            </svg>
+            <span>Export PDF</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="viewer" class="viewer" tabindex="-1" aria-label="PDF preview">
+      <div id="empty-state" class="empty-state">
+        <h2>Preparing preview</h2>
+        <p>Waiting for the first successful compile of <code id="empty-doc-name">docs/main.tex</code>.</p>
+      </div>
+      <div id="pages" class="pages" aria-label="Document pages"></div>
+    </main>
+
+    <aside id="error-banner" class="error-banner" aria-label="Compilation error" hidden>
+      <div class="error-banner-bar">
+        <p class="error-summary" id="error-summary">Compilation error</p>
+        <div class="error-actions">
+          <button type="button" class="btn" id="error-toggle" aria-expanded="true" aria-controls="error-body">Collapse</button>
+          <button type="button" class="btn" id="error-copy">Copy log</button>
+          <button type="button" class="btn" id="error-dismiss" aria-label="Dismiss error banner">Dismiss</button>
+        </div>
+      </div>
+      <div class="error-body" id="error-body">
+        <pre class="error-log" id="error-log" tabindex="0"><code></code></pre>
+      </div>
+    </aside>
+  </div>
+
+  <p id="live-announcer" role="status" aria-live="polite" class="visually-hidden"></p>
+
+  <script type="module" src="/static/viewer.js"></script>
+</body>
+</html>
