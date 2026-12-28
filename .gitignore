@@ -8,6 +8,7 @@ Thumbs.db
 # Non-application project assets & research files
 items/
 research_proporsal_sources/
+images/
 
 # Stray LaTeX build artifacts (outside .build/)
 *.aux
