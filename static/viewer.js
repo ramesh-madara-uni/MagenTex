@@ -151,7 +151,7 @@ async function renderAllPages(pdfDoc, preserveScroll = true) {
   }
   updateZoomReadout();
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const dpr = Math.min((window.devicePixelRatio || 1) * 1.3, 4);
   const existingFrames = Array.from(elements.pages.querySelectorAll(".page-frame"));
 
   for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
