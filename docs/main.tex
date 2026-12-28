@@ -1,41 +1,50 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{parskip}
 \usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
 
 \begin{document}
 
 \begin{titlepage}
+    \begin{singlespace}
+    \setlength{\parskip}{0pt}
     \centering
     
-    \includegraphics[width=0.14\textwidth]{../items/Blue and Maroon Flame Arc Emblem.png}\par\vspace{0.5cm}
+    \includegraphics[width=0.14\textwidth]{images/Blue and Maroon Flame Arc Emblem.png}\par\vspace{0.5cm}
     
     {\scshape\LARGE University of Vocational Technology \par}
-    \vspace{0.3cm}
+    \vspace{0.25cm}
     {\scshape\large Department of Software Technology \par}
     \vspace{0.2cm}
-    {\large Bachelor of Technology in Software Technology (Batch 23/24 -- Semester 4) \par}
+    {\normalsize Bachelor of Technology in Software Technology (Batch 23/24 -- Semester 4) \par}
     
-    \vspace{1.8cm}
+    \vspace{1.2cm}
     
     {\scshape\Large Research Proposal \par}
     \vspace{0.4cm}
     \rule{\linewidth}{0.6mm} \\[0.4cm]
     {\Large\bfseries Evaluating the Impact of AI Assistants on the Speed, Success Rate, and Learning Curve of DIY Electronics Prototyping: Focusing on Microcontroller Programming and PCB Design \par}
     \vspace{0.2cm}
-    \rule{\linewidth}{0.6mm} \\[1.8cm]
+    \rule{\linewidth}{0.6mm} \\[1.2cm]
     
     {\large\textbf{Module:} MS403130 -- Research Methodology \par}
-    \vspace{1.5cm}
+    \vspace{1.0cm}
     
     \begin{flushleft}
         \large
         \renewcommand{\arraystretch}{1.4}
         \begin{tabular}{@{}p{4.5cm} p{9.5cm}@{}}
             \textbf{Submitted by:} & B. Ramesh Madara \\
-            \textbf{Registration No.:} & \texttt{[Insert Registration Number]} \\
+            \textbf{Registration No.:} & \texttt{SOF/23/B2/02} \\
             \textbf{Submitted to:} & Ms.\ Sanduni Thrimahavithana \\
             \textbf{Submission Date:} & December 30, 2026 \\
         \end{tabular}
@@ -44,6 +53,430 @@
     \vfill
     
     {\small Submitted in partial fulfillment of the requirements for the module MS403130 -- Research Methodology.\par}
+    \end{singlespace}
 \end{titlepage}
+
+\section{Introduction / Background}
+
+Do-It-Yourself (DIY) electronics prototyping plays a vital role in modern computing education, independent maker communities, and rapid hardware ideation. Unlike pure software engineering, building a functional embedded prototype requires bridging two tightly coupled technical domains: low-level microcontroller firmware development (typically written in C/C++ for platforms such as Arduino or ESP32) and physical hardware layout, including schematic capture and Printed Circuit Board (PCB) routing in Electronic Design Automation (EDA) tools such as KiCad or EasyEDA. For beginners entering the field without prior hardware experience, this dual requirement creates a steep learning curve, demanding simultaneous fluency in component datasheets, electrical wiring principles, network or sensor protocols, and physical design rules.
+
+Over the past few years, generative Artificial Intelligence (AI) assistants and Large Language Models (LLMs) have rapidly transformed how developers and students approach technical problem-solving. In pure software development, controlled empirical trials demonstrate substantial productivity gains: Peng et al.\ \cite{peng2023impact} found that developers using GitHub Copilot completed a standardized programming task 55.8\% faster than a control group, with less experienced programmers experiencing the largest relative benefits. Early investigations in physical computing suggest a similar lowering of entry barriers. Englhardt et al.\ \cite{englhardt2024exploring} reported that pairing ChatGPT with a structured human-AI workflow enabled novices with little to no prior embedded systems background to build a working LoRa environmental sensor within 40 minutes, raising task completion scores from 25\% (without AI) to 100\%.
+
+Despite this momentum, extending AI assistance from software coding into physical electronics prototyping introduces distinct technical and pedagogical challenges. While routine code generation is often accelerated, broader software engineering reviews caution that complex, domain-specific tasks frequently introduce hidden debugging overhead and best-practice violations \cite{nettur2025role}. In embedded systems, these risks are amplified by physical hardware constraints. Recent benchmarking of ten mainstream LLMs by Xu et al.\ \cite{xu2025embedagent} revealed that even the top-performing reasoning model (DeepSeek-R1) achieved only 55.6\% first attempt accuracy on basic embedded tasks when supplied with correct schematics, falling to 50.0\% without schematics and peaking at just 29.4\% during cross-platform migration from Arduino to ESP32. Similarly, Englhardt et al.\ \cite{englhardt2024exploring} found that fully autonomous LLM code generation succeeded in only 14\% of complex trials due to hallucinated pin assignments, incompatible libraries, and platform-specific quirks. On the hardware layout side, Xu et al.\ \cite{xu2025eda} highlighted a persistent semantic gap in EDA workflows, noting that text-based models struggle to interpret EDA error messages and enforce strict spatial, electrical, and Design Rule Check (DRC) constraints.
+
+Beyond circuit reliability, a critical educational concern remains unresolved: whether AI assistance genuinely flattens the learning curve or merely masks a lack of foundational understanding. While Kazemitabaar et al.\ \cite{kazemitabaar2023studying} observed that AI code generators reduced task abandonment among novice learners (14\% vs.\ 33\% skipped tasks) without harming immediate multiple-choice scores, Prather et al.\ \cite{prather2024widening} identified a ``widening gap'' in metacognition. Their lab study demonstrated that struggling novices can be misled by generative AI outputs, completing tasks while developing an unwarranted ``illusion of competence'' \cite{prather2024widening}.
+
+\subsection{Research Motivation}
+
+To validate the practical motivation and feasibility of this study, the researcher conducted a preliminary proof-of-concept prototyping demonstration specifically for this research. Starting with no prior formal background in electronics, the researcher used generative AI tools (specifically Gemini Flash and Claude Opus) to guide component selection, breadboard wiring, and the development and debugging of custom C++ firmware for a functional ESP32-based DIY MP3 player, successfully assembling and operating the prototype within a single day (Figure~\ref{fig:esp32_poc}). Although this proof-of-concept confirmed that generative AI can dramatically compress the initial barrier to building working hardware, it also raised pressing empirical questions: how reliably do AI-guided designs transition from breadboards to ERC/DRC-clean custom PCBs, how often do subtle hardware failures occur, and does rapid milestone completion translate into genuine, independent technical comprehension for true beginners?
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/esp32_mp3_labeled.jpg}{%
+        \includegraphics[width=0.75\textwidth]{images/esp32_mp3_labeled.jpg}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.75\textwidth}{\centering\small [Image not found yet: save photo to \texttt{docs/images/esp32\_mp3\_labeled.jpg}]}}%
+    }
+    \caption{Preliminary proof-of-concept ESP32-based DIY MP3 player prototype built and programmed in C++ by the researcher specifically for this research within one day using Gemini Flash and Claude Opus.}
+    \label{fig:esp32_poc}
+\end{figure}
+
+To move beyond anecdotal demonstrations and software-only productivity metrics, a structured empirical investigation is needed. Accordingly, this study will evaluate how AI assistants influence development speed, functional success rate, and a milestone-based learning curve for electronics beginners working across both microcontroller programming and PCB design, establishing the specific research problem articulated in the following section.
+
+\section{Research Problem / Problem Statement}
+
+Do-It-Yourself (DIY) electronics prototyping requires simultaneously mastering low-level microcontroller firmware and physical hardware layout, including schematic capture and Printed Circuit Board (PCB) routing. While generative AI assistants have demonstrated substantial speed improvements in pure software development \cite{peng2023impact}, hardware-software co-design introduces physical, electrical, and spatial constraints that text-based models frequently misinterpret. Recent benchmarks show that even leading Large Language Models (LLMs) achieve low first-pass accuracy on embedded development tasks, particularly on platforms such as the ESP32, and struggle with pinout hallucinations, incompatible library calls, and schematic errors \cite{englhardt2024exploring, xu2025embedagent}.
+
+This issue directly affects electronics beginners, independent hobbyists, and undergraduate computing students who increasingly rely on AI assistants to build physical prototypes without prior hardware training. Unlike pure software bugs that trigger immediate compiler warnings, subtle AI-generated hardware flaws, such as incorrect pin assignments, missing pull-up or current-limiting resistors, or Design Rule Check (DRC) violations in PCB layouts, can cause silent circuit failures or physical component damage \cite{englhardt2024exploring, xu2025eda}. Furthermore, computing education research indicates that uncritical reliance on AI code generation can create a metacognitive gap, where rapid task completion masks shallow conceptual comprehension \cite{prather2024widening}.
+
+Despite growing adoption, it remains insufficiently understood how AI assistants simultaneously impact development speed, functional success rate, and an incremental, milestone-based learning curve across an end-to-end DIY electronics workflow combining both microcontroller programming and PCB design. Existing studies examine software coding \cite{peng2023impact, nettur2025role}, isolated embedded firmware tasks \cite{englhardt2024exploring, xu2025embedagent}, or industrial chip-level Electronic Design Automation (EDA) \cite{xu2025eda} in isolation. Therefore, empirical research is required to evaluate whether AI assistants genuinely accelerate reliable DIY prototyping and foundational technical learning for true beginners, or introduce hidden reliability and comprehension trade-offs.
+
+\section{Research Questions}
+
+\subsection{Main Research Question}
+\begin{itemize}
+    \item \textbf{MRQ:} How do AI assistants impact the speed, functional success rate, and milestone-based learning curve of beginner DIY electronics prototyping in microcontroller programming and PCB design compared to traditional documentation-based workflows?
+\end{itemize}
+
+\subsection{Supporting Sub-Research Questions}
+\begin{itemize}
+    \item \textbf{SRQ1 (Speed):} To what extent does the use of AI assistants reduce the per-milestone and total time required for electronics beginners to complete sequential microcontroller firmware and 2-layer PCB prototyping tasks?
+    \item \textbf{SRQ2 (Success Rate):} How does AI assistance affect the functional success rate (measured by firmware compilation, hardware/simulation execution, Electrical Rule Checks (ERC), and PCB Design Rule Checks (DRC)), and what recurring hardware-specific failure modes emerge?
+    \item \textbf{SRQ3 (Learning Curve):} How does AI-assisted prototyping influence incremental milestone progression, closed-book conceptual comprehension, and perceived cognitive load among participants starting from zero prior embedded electronics experience?
+\end{itemize}
+
+\section{Research Objectives}
+
+\subsection{General Objective}
+\begin{itemize}
+    \item To empirically evaluate the impact of AI assistants on development speed, functional success rate, and the milestone-based learning curve in beginner DIY electronics prototyping focused on microcontroller programming and PCB design.
+\end{itemize}
+
+\subsection{Specific Objectives}
+\begin{itemize}
+    \item \textbf{SO1:} To design a standardized, three-milestone DIY electronics prototyping benchmark (sensor interfacing, local-network configuration, and 2-layer KiCad PCB layout) tailored for participants with a verified zero-prior-knowledge hardware baseline.
+    \item \textbf{SO2:} To quantitatively measure and compare per-milestone and total completion times between an AI-assisted experimental group and a traditional documentation-based control group.
+    \item \textbf{SO3:} To evaluate functional success rates across firmware execution and PCB verification (ERC/DRC) while cataloging recurring AI-induced hardware and coding failure modes.
+    \item \textbf{SO4:} To assess the impact of AI assistance on the beginner learning curve through incremental milestone timing, a closed-book conceptual comprehension quiz, and a perceived workload questionnaire.
+\end{itemize}
+
+\section{Hypotheses}
+
+Because this study will employ a controlled comparative experiment with quantifiable performance and learning variables, statistical hypothesis testing is directly applicable. The \textbf{independent variable} is the prototyping workflow (AI-assisted vs.\ traditional documentation-based). The \textbf{dependent variables} are completion time (minutes), functional success rate (rubric percentage score), and closed-book conceptual comprehension score (post-task quiz percentage).
+
+\begin{itemize}
+    \item \textbf{Speed:}
+    \begin{itemize}
+        \item $H_{01}$: There is no statistically significant difference in total or per-milestone prototyping completion time between electronics beginners using AI assistants and those using traditional documentation.
+        \item $H_{11}$: Electronics beginners using AI assistants will complete the microcontroller programming and PCB design milestones in significantly less time than those using traditional documentation.
+    \end{itemize}
+
+    \item \textbf{Success Rate:}
+    \begin{itemize}
+        \item $H_{02}$: There is no statistically significant difference in the functional success rate (firmware execution and ERC/DRC-clean PCB layout) between the AI-assisted group and the control group.
+        \item $H_{12}$: There is a statistically significant difference in the functional success rate between the AI-assisted group and the control group.
+    \end{itemize}
+
+    \item \textbf{Learning Curve (Comprehension):}
+    \begin{itemize}
+        \item $H_{03}$: There is no statistically significant difference in closed-book post-task conceptual comprehension scores between the AI-assisted group and the control group.
+        \item $H_{13}$: There is a statistically significant difference in closed-book post-task conceptual comprehension scores between the AI-assisted group and the control group.
+    \end{itemize}
+\end{itemize}
+
+\section{Literature Review}
+
+Research on generative Artificial Intelligence (AI) and Large Language Models (LLMs) in engineering has expanded rapidly across pure software development, computing education, embedded systems, and Electronic Design Automation (EDA). This section synthesizes seven foundational studies relevant to DIY electronics prototyping, comparing their methodologies, key findings, and limitations to establish the specific research gap addressed by this proposal.
+
+\subsection{AI Assistants and Productivity in Software Development}
+
+Empirical evaluations in software engineering provide the primary baseline for measuring AI-driven speed gains. In a randomized controlled trial with 95 professional developers (70 completing the full task and survey), Peng et al.\ \cite{peng2023impact} measured the time required to implement an HTTP server in JavaScript with and without GitHub Copilot. The AI-assisted group completed the task 55.8\% faster than the control group (95\% CI: 21\%--89\%), with less experienced programmers experiencing the largest relative gains \cite{peng2023impact}. Extending this perspective, Nettur et al.\ \cite{nettur2025role} reviewed broader software development studies and observed that while AI coding assistants reliably accelerate routine implementation, complex or domain-specific tasks frequently introduce hidden debugging overhead, security flaws, and best-practice violations that require careful human oversight. Together, these studies establish that development speed alone is an insufficient metric without simultaneously tracking functional correctness and code quality.
+
+\subsection{LLMs in Embedded Systems and Microcontroller Programming}
+
+Unlike pure software, embedded systems bind firmware directly to physical electrical constraints. Englhardt et al.\ \cite{englhardt2024exploring} investigated LLM-assisted embedded development through both automated benchmarking (GPT-3.5 and GPT-4 across 50 trials) and a controlled user study ($n = 15$) using a counter-balanced partial Latin square design, NASA-TLX workload surveys, and semi-structured interviews. While autonomous end-to-end code generation succeeded in only 14\% of complex trials, pairing ChatGPT with a structured human-AI workflow enabled participants (including novices with no prior embedded experience) to achieve significantly higher scores than the non-AI group (mean 65.48\% vs.\ 34.21\%, $p \ll 0.01$), raising completion on a LoRa environmental sensor task from 25\% to 100\% within 40 minutes \cite{englhardt2024exploring}. However, the authors documented recurring hardware-specific failure modes, including hallucinated pin assignments, incompatible sensor libraries, and platform quirks such as Arduino's \texttt{sprintf()} float limitation \cite{englhardt2024exploring}.
+
+More recently, Xu et al.\ \cite{xu2025embedagent} introduced \textit{EmbedAgent}, benchmarking 10 mainstream LLMs across Arduino, ESP32, and Raspberry Pi Pico tasks. Even when provided with correct circuit schematics, the strongest reasoning model (DeepSeek-R1) achieved only 55.6\% first attempt accuracy, dropping to 50.0\% without schematics \cite{xu2025embedagent}. Cross-platform migration from Arduino to ESP32 proved particularly difficult, peaking at 29.4\% first attempt accuracy (Claude 3.7 Sonnet Thinking), although adding iterative compiler feedback reduced syntax errors from 34.1\% to 3.2\% and lifted DeepSeek-R1 accuracy from 21.4\% to 27.8\% \cite{xu2025embedagent}.
+
+\subsection{LLMs in Electronic Design Automation (EDA) and Hardware Layout}
+
+On the hardware layout side, Xu et al.\ \cite{xu2025eda} surveyed the emerging role of LLMs across EDA workflows, including hardware description generation, design verification, debugging, and floorplan or routing automation. Their review highlights a persistent semantic gap between high-level natural-language specifications and physically valid hardware implementations \cite{xu2025eda}. Moreover, iterative tool-feedback experiments such as AutoChip revealed that most models struggle to interpret EDA error messages and recover from early design mistakes, with only the most capable models meaningfully benefiting from automated feedback \cite{xu2025eda}. Crucially, existing EDA literature focuses heavily on industrial chip-level and Register-Transfer Level (RTL) design rather than hobbyist schematic capture and 2-layer PCB routing in accessible tools like KiCad or EasyEDA.
+
+\subsection{Impact of Generative AI on Novice Learning Curves}
+
+To evaluate whether rapid prototyping translates into genuine understanding, computing education research offers essential methodological models. Kazemitabaar et al.\ \cite{kazemitabaar2023studying} conducted a controlled study with 69 novice learners (ages 10--17) comparing an AI code generator (Codex) against a baseline condition across coding tasks and post-task conceptual evaluations. Learners with AI skipped significantly fewer tasks (14\% vs.\ 33\%, $p < 0.001$) and performed comparably, and slightly higher on loops and arrays, on subsequent multiple-choice comprehension questions \cite{kazemitabaar2023studying}. Conversely, Prather et al.\ \cite{prather2024widening} conducted a lab replication study ($n = 21$) incorporating eye-tracking and post-task interviews, identifying three new AI-induced metacognitive difficulties (\textit{Interruption}, \textit{Mislead}, and \textit{Progression}). Their findings revealed a ``widening gap'' in which students with strong foundational skills used generative AI to accelerate, whereas struggling novices were misled by AI output and developed an unwarranted ``illusion of competence'' \cite{prather2024widening}.
+
+\subsection{Comparative Synthesis of Prior Studies}
+
+Table~\ref{tab:lit_matrix} summarizes the domains, research designs, key findings, and limitations across the reviewed literature. A clear methodological pattern emerges: controlled A/B experiments \cite{peng2023impact, englhardt2024exploring, kazemitabaar2023studying} effectively isolate speed and correctness, while workload scales (NASA-TLX) and post-task comprehension tests \cite{englhardt2024exploring, kazemitabaar2023studying, prather2024widening} are necessary to expose cognitive load and metacognitive gaps.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Comparative Summary of Reviewed Literature}
+\label{tab:lit_matrix}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{2.3cm}
+    >{\raggedright\arraybackslash}p{2.1cm}
+    >{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{3.0cm}
+@{}}
+\toprule
+\textbf{Study} & \textbf{Domain} & \textbf{Method \& Sample} & \textbf{Key Findings} & \textbf{Main Limitations} \\
+\midrule
+Peng et al.\ (2023) \cite{peng2023impact} & Software Engineering & Controlled RCT ($n = 95$; 70 completed) & AI group 55.8\% faster; novices gained most. & Pure software task; no hardware or learning retention test. \\
+\addlinespace[6pt]
+Nettur et al.\ (2025) \cite{nettur2025role} & Software Engineering & Literature perspective / synthesis & Speed gains on routine code; complex tasks add debugging risks. & Secondary review; no primary empirical hardware data. \\
+\addlinespace[6pt]
+Englhardt et al.\ (2024) \cite{englhardt2024exploring} & Embedded Systems & Benchmark ($N = 50$) + User study ($n = 15$) & Workflow boosted scores (65.5\% vs.\ 34.2\%); 14\% autonomous success. & Breadboard firmware only; no PCB design or retention quiz. \\
+\addlinespace[6pt]
+Xu et al.\ (2025) \cite{xu2025embedagent} & Embedded Benchmarks & Automated eval of 10 LLMs (Arduino/ESP32) & Max 55.6\% first attempt accuracy (schematics); 29.4\% on ESP32 migration. & Automated benchmark only; excludes human-in-the-loop learning. \\
+\addlinespace[6pt]
+Xu et al.\ (2025) \cite{xu2025eda} & Hardware / EDA & Comprehensive domain survey & Persistent semantic gap; LLMs struggle with EDA error recovery. & Focuses on industrial RTL/chip design, not DIY PCB tools. \\
+\addlinespace[6pt]
+Kazemitabaar et al.\ (2023) \cite{kazemitabaar2023studying} & Computing Education & Controlled study ($n = 69$ novices) & Fewer skipped tasks (14\% vs.\ 33\%); comparable comprehension. & Intro Python only; youth camp sample; no physical hardware. \\
+\addlinespace[6pt]
+Prather et al.\ (2024) \cite{prather2024widening} & Computing Education & Lab study + eye-tracking ($n = 21$) & ``Widening gap'' and illusion of competence among struggling novices. & Small single-site sample; software-only CS1 programming. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Identified Research Gap}
+
+Synthesizing the literature reveals three intersecting gaps that this study directly addresses:
+\begin{enumerate}
+    \item \textbf{Technological Gap:} Existing embedded LLM studies focus almost exclusively on breadboard-level firmware generation \cite{englhardt2024exploring, xu2025embedagent}, while EDA surveys target industrial silicon and RTL workflows \cite{xu2025eda}. Almost no empirical work evaluates AI assistance across an integrated DIY workflow combining microcontroller programming with hobbyist schematic capture and 2-layer PCB design.
+    \item \textbf{Methodological Gap:} Automated benchmarks \cite{xu2025embedagent} measure raw model accuracy without human-in-the-loop troubleshooting, whereas software productivity trials \cite{peng2023impact} measure completion speed without assessing whether beginners actually retain conceptual understanding or fall into an illusion of competence \cite{prather2024widening}.
+    \item \textbf{Population and Domain Gap:} Little empirical evidence exists on how true electronics beginners (such as undergraduate software students with zero prior hardware experience) progress across incremental prototyping milestones when balancing speed, ERC/DRC hardware reliability, and conceptual learning.
+\end{enumerate}
+
+\section{Proposed Research Methodology}
+
+\subsection{Research Strategy and Design}
+This study will adopt a \textbf{convergent mixed-methods experimental design} anchored by a controlled A/B comparison (between-subjects experiment) and supplemented by an online maker community survey for triangulation. In the primary lab experiment, participants will be randomly assigned to either an \textit{Experimental Group} (AI-assisted workflow) or a \textit{Control Group} (traditional documentation-based workflow). Combining quantitative experimental metrics with qualitative error analysis, post-task feedback, and community survey responses is well-suited to this study's objectives: controlled experimentation isolates causal effects on development speed and functional success \cite{peng2023impact, englhardt2024exploring}, qualitative inspection and comprehension testing expose subtle hardware failure modes and metacognitive gaps \cite{prather2024widening}, and community survey data cross-checks whether lab observations reflect real-world hobbyist experiences.
+
+\subsection{Time Horizon}
+The study will follow a \textbf{cross-sectional time horizon}. Primary lab data will be collected during a single, standardized prototyping session (approximately 2.5 to 3 hours per participant) conducted over a four-week data collection window, with the supplementary online maker survey running concurrently during the same period. As demonstrated by the preliminary ESP32 MP3 player proof-of-concept completed within one day (Figure~\ref{fig:esp32_poc}), a scoped microcontroller and 2-layer PCB benchmark task can feasibly be executed within a single controlled session.
+
+\subsection{Data Collection Methods}
+Primary data will be collected using five complementary methods:
+\begin{enumerate}
+    \item \textbf{Milestone-Based Prototyping Experiment:} Rather than treating ``finished learning'' as an open-ended endpoint, the learning curve will be operationalized through three sequential, incremental competency milestones completed in a single controlled session:
+    \begin{itemize}
+        \item \textit{Milestone 1 (Sensor Interfacing and Logic):} Connecting a motion detector sensor to an ESP32 and programming the microcontroller to read, process, and output sensor data.
+        \item \textit{Milestone 2 (Network Protocol Configuration):} Programming the ESP32 to host a simple local-network web status page and configure microcontroller-based network protocols.
+        \item \textit{Milestone 3 (Hardware Layout):} Translating the breadboard circuit into a verified schematic (zero ERC errors) and a 2-layer PCB layout (zero DRC violations) in KiCad.
+    \end{itemize}
+    \item \textbf{Automated Logging and Artifact Verification:} Active completion time will be recorded per milestone (to plot the incremental learning curve) alongside total build time, while firmware builds, Electrical Rule Check (ERC) reports, and Design Rule Check (DRC) logs will be archived for objective scoring.
+    \item \textbf{Post-Task Conceptual Comprehension Quiz:} Immediately following the build, participants will complete a closed-book 5-question technical quiz (without AI access) to measure actual conceptual retention rather than assisted performance \cite{kazemitabaar2023studying}.
+    \item \textbf{Structured Questionnaire and Prompt/Error Logs:} Participants will complete a short post-task questionnaire capturing perceived cognitive load and troubleshooting confidence. For the experimental group, AI chat transcripts will also be collected to categorize recurring prompting and hardware failure modes \cite{englhardt2024exploring}.
+    \item \textbf{Supplementary Online Maker Community Survey:} To triangulate lab findings with broader real-world prototyping practices, an anonymous online questionnaire will be distributed across relevant DIY electronics communities (including Reddit forums such as \texttt{r/esp32}, \texttt{r/arduino}, \texttt{r/PrintedCircuitBoard}, and \texttt{r/electronics}, as well as KiCad and Hackaday user forums). This survey will gather self-reported data on AI tool adoption, perceived speed improvements, recurring microcontroller and PCB failure modes, and perceived learning impact. To preserve the strict zero-prior-knowledge baseline of the controlled experiment, online survey responses will be analyzed separately as contextual and triangulation data rather than merged with the lab dataset.
+\end{enumerate}
+
+\subsection{Target Participants and Baseline Criteria}
+To establish a uniform \textbf{starting point} for measuring the learning curve and prevent prior hardware experience from confounding the results, the \textbf{primary experimental population} is strictly defined as \textbf{electronics beginners} recruited from undergraduate Software Technology cohorts (such as University of Vocational Technology students) who possess general software familiarity but no prior embedded hardware experience.
+
+\textbf{Lab Inclusion Criteria (Verified via Pre-Screening Questionnaire):}
+\begin{itemize}
+    \item Basic familiarity with general-purpose programming (such as C, Java, or Python) to ensure baseline software literacy.
+    \item \textbf{Zero prior hands-on experience} with microcontroller programming (Arduino, ESP32, or similar) and \textbf{zero prior experience} with PCB design tools (KiCad, EasyEDA, or Altium).
+    \item No formal coursework or hobbyist projects completed in embedded electronics or circuit layout prior to the study.
+    \item Willingness to provide informed consent for screen or prompt logging and anonymized artifact evaluation.
+\end{itemize}
+Individuals with any prior embedded systems or PCB layout background will be excluded from the lab experiment during pre-screening to maintain a strict zero-knowledge baseline. Separately, the \textbf{supplementary online survey} will target active DIY electronics hobbyists and makers across online communities regardless of prior experience level, with experience level recorded as a demographic variable for contextual grouping.
+
+\subsection{Sampling Method}
+The study will employ \textbf{purposive sampling} to recruit $n = 20$ eligible participants who satisfy the zero-prior-knowledge inclusion criteria, followed by \textbf{stratified random assignment} (balanced by general programming familiarity) to allocate 10 participants to the Experimental Group and 10 to the Control Group. Purposive sampling ensures participants accurately represent true electronics beginners, while random group assignment minimizes selection bias. For the supplementary online maker survey, \textbf{voluntary convenience sampling} will be used to collect $n = 50$ to $100$ responses from active hobbyists and makers across online electronics communities, providing broader ecological validity alongside the tightly controlled lab sample.
+
+\subsection{Research Instruments and Measurement Scales}
+Table~\ref{tab:instruments} maps each study variable to its operational instrument, measurement scale (NOIR hierarchy), and corresponding research question. The sample \textbf{Pre-Screening Checklist and Mini Questionnaire} (combining the perceived workload/confidence Likert items and the closed-book conceptual comprehension quiz) is provided in Appendix~A.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Mapping of Research Variables, Instruments, and Measurement Scales}
+\label{tab:instruments}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}
+    >{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}p{2.8cm}
+    >{\raggedright\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{1.2cm}
+@{}}
+\toprule
+\textbf{Variable / Construct} & \textbf{Instrument} & \textbf{Scale (NOIR)} & \textbf{Operational Measurement} & \textbf{Target RQ} \\
+\midrule
+Prototyping Workflow (IV) & Group Assignment & Nominal & Binary condition: AI-Assisted (ChatGPT/Gemini) vs.\ Control (datasheets and official docs only). & MRQ \\
+\addlinespace[6pt]
+Development Speed (DV) & Per-Milestone Session Timer & Ratio & Active minutes required to complete Milestone 1, Milestone 2, Milestone 3, and total build (capped at 150 min). & SRQ1 \\
+\addlinespace[6pt]
+Functional Success Rate (DV) & Verification Rubric \& ERC/DRC Logs & Ratio & Percentage score across firmware compilation, sensor/network execution, zero ERC errors, and zero DRC violations. & SRQ2 \\
+\addlinespace[6pt]
+AI Failure Modes & Chat Transcripts \& Error Checklist & Nominal & Categorized error counts (pinout hallucination, library mismatch, wiring or footprint error). & SRQ2 \\
+\addlinespace[6pt]
+Learning Curve: Comprehension (DV) & Post-Task Conceptual Quiz & Ratio & Score (0--100\%) on 5 closed-book questions testing GPIO logic, resistor sizing, local network flow, and ERC/DRC rules. & SRQ3 \\
+\addlinespace[6pt]
+Learning Curve: Cognitive Load & Post-Task Mini Questionnaire & Ordinal & 5-point Likert items adapted from NASA-TLX measuring perceived difficulty, mental demand, and debugging confidence \cite{englhardt2024exploring}. & SRQ3 \\
+\addlinespace[6pt]
+Real-World AI Usage \& Failure Trends & Online Community Survey (Reddit/Forums) & Nominal / Ordinal & Self-reported AI tool preference, recurring hardware error frequency, and 5-point Likert items on perceived speed and learning impact. & SRQ2, SRQ3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Proposed Data Analysis}
+Quantitative and qualitative datasets will be analyzed in parallel before integration:
+\begin{itemize}
+    \item \textbf{Data Cleaning and Descriptive Statistics:} Collected lab records will be screened for missing values, incomplete submissions, and timing outliers. Mean, median, standard deviation, and interquartile range will be computed for per-milestone times, total completion time, functional success scores, and comprehension quiz scores across both experimental groups.
+    \item \textbf{Inferential Statistical Testing:} Normality will be checked using the Shapiro--Wilk test. Depending on distribution normality, either independent-samples $t$-tests or non-parametric Mann--Whitney $U$ tests ($\alpha = 0.05$) will be used to test hypotheses $H_{01}$--$H_{03}$ on ratio-scale outcomes, while Mann--Whitney $U$ tests will compare ordinal Likert-scale workload ratings. Effect sizes (Cohen's $d$ or rank-biserial $r$) will be reported alongside $p$-values \cite{kazemitabaar2023studying}.
+    \item \textbf{Qualitative Error and Thematic Analysis:} AI chat transcripts, KiCad ERC/DRC reports, and open-ended feedback will undergo thematic coding to build a taxonomy of recurring AI failure modes and identify indicators of over-reliance or metacognitive breakdown \cite{englhardt2024exploring, prather2024widening}.
+    \item \textbf{Community Survey Triangulation:} Online survey responses will be screened for incomplete or duplicate submissions and analyzed separately using descriptive statistics (frequencies, percentages, and median Likert ratings). Reported failure patterns and perceived learning impacts will then be cross-checked against the controlled lab findings to evaluate ecological validity without contaminating the zero-baseline experimental dataset.
+\end{itemize}
+
+\section{Scope of the Study}
+
+To ensure methodological rigor and feasibility within the planned timeframe, this study defines the following operational boundaries:
+
+\begin{itemize}
+    \item \textbf{Target Groups:} The primary controlled lab experiment is strictly bounded to $n = 20$ undergraduate Software Technology students (such as cohorts from the University of Vocational Technology) who possess basic general-purpose programming literacy and verified zero prior hands-on experience in microcontroller programming or PCB design. Separately, the supplementary online survey targets $n = 50$ to $100$ active DIY electronics makers and hobbyists recruited via Reddit (\texttt{r/esp32}, \texttt{r/arduino}, \texttt{r/PrintedCircuitBoard}, \texttt{r/electronics}), KiCad, and Hackaday forums for real-world triangulation.
+    \item \textbf{Context and Timeframe:} Lab sessions will be conducted in a controlled university computing and electronics laboratory environment over a four-week cross-sectional data collection window, with each lab participant completing a single 2.5 to 3 hour session. The online community survey will run concurrently during the same four-week window.
+    \item \textbf{Hardware and Software Platform:} Experimental prototyping tasks are scoped to a single microcontroller platform (ESP32 programmed in C/C++ via Arduino IDE or PlatformIO) and a single open-source EDA tool (KiCad for schematic capture and 2-layer PCB layout).
+    \item \textbf{AI Tools and Evaluation Boundaries:} The experimental lab group will use standardized general-purpose generative AI assistants (ChatGPT or Gemini). Evaluation is restricted to three fixed competency milestones (motion sensor interfacing, local-network web status page configuration, and 2-layer PCB layout) and five core constructs: development speed, functional success rate (firmware execution and ERC/DRC checks), AI failure modes, the milestone-based learning curve, and real-world community usage trends.
+\end{itemize}
+
+\section{Limitations of the Study}
+
+Several uncontrollable constraints may influence the interpretation and generalization of the findings:
+
+\begin{itemize}
+    \item \textbf{Lab Sample Size and Single-Site Recruitment:} Recruiting $n = 20$ experimental participants from a single university context limits statistical power and broad population generalizability, a constraint similarly noted in prior embedded and computing education lab studies \cite{englhardt2024exploring, prather2024widening}.
+    \item \textbf{Self-Reporting and Convenience Sampling Bias:} The supplementary online community survey relies on voluntary convenience sampling and self-reported prototyping experiences, which may introduce response bias and uneven representation across maker skill levels. Analyzing the survey strictly as separate triangulation data prevents these biases from affecting the controlled zero-baseline lab results.
+    \item \textbf{Short-Term Retention Only:} Because the study adopts a cross-sectional time horizon, the closed-book post-task quiz measures immediate conceptual comprehension rather than long-term skill retention over subsequent weeks or months.
+    \item \textbf{Rapid LLM Evolution:} Generative AI models are updated frequently. Consequently, observed accuracy rates and hardware failure modes will represent a temporal snapshot of current LLM capabilities rather than permanent technical ceilings \cite{xu2025embedagent, prather2024widening}.
+    \item \textbf{Residual Aptitude Variance:} Although strict pre-screening establishes a zero-hardware-knowledge baseline for the lab experiment, individual differences in general software debugging habits, reading speed, or academic self-efficacy may still introduce variance in problem-solving performance \cite{prather2024widening}.
+    \item \textbf{Bounded Circuit Complexity:} Evaluating a 2-layer hobbyist PCB in KiCad cannot capture the complexity of industrial multi-layer boards, high-speed signal integrity, or RF layout constraints discussed in broader EDA literature \cite{xu2025eda}.
+\end{itemize}
+
+\section{Expected Outcomes}
+
+If successfully completed, this study is expected to deliver both academic and practical contributions:
+
+\begin{itemize}
+    \item \textbf{Empirical Knowledge Contribution:} The study will produce one of the first controlled datasets simultaneously evaluating development speed, ERC/DRC hardware reliability, and a milestone-based learning curve for true electronics beginners working across both microcontroller programming and 2-layer PCB design. Triangulating these lab metrics with survey data from active Reddit, KiCad, and Hackaday maker communities will clarify how controlled experimental outcomes compare with real-world hobbyist workflows.
+    \item \textbf{Taxonomy of AI Hardware Failure Modes:} By synthesizing lab AI chat transcripts, compiler errors, KiCad ERC/DRC logs, and community-reported issues, the study will establish a structured catalog of recurring failure patterns (such as pinout hallucinations, incompatible libraries, missing current-limiting or pull-up resistors, and footprint mismatches) to inform future embedded-AI and EDA benchmarks \cite{englhardt2024exploring, xu2025embedagent, xu2025eda}.
+    \item \textbf{Practical Guidelines for Makers and Educators:} The findings will translate into actionable workflows for DIY makers and STEM educators, including structured prompting strategies, mandatory hardware verification checklists (pinout cross-checking and ERC/DRC validation), and pedagogical safeguards to help beginners avoid over-reliance and an illusion of competence \cite{prather2024widening}.
+    \item \textbf{Methodological Foundation for Future Research:} The validated three-milestone prototyping benchmark and zero-prior-knowledge screening protocol will serve as a reusable methodological framework for future longitudinal retention studies and evaluations of specialized multi-modal EDA copilots \cite{xu2025eda}.
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Pre-Screening Checklist and Research Questionnaires}
+
+This appendix presents the sample research instruments for both the controlled laboratory experiment (Parts 1 to 3) and the supplementary online maker community survey (Part 4).
+
+\subsection*{Part 1: Pre-Screening Eligibility Checklist (Lab Zero-Knowledge Baseline)}
+\textit{Instructions: Answer Yes or No to confirm eligibility for the controlled prototyping session.}
+\begin{enumerate}
+    \item Have you completed at least one introductory course or project in a general-purpose programming language (such as C, Java, or Python)? \hfill [ \ ] Yes \quad [ \ ] No
+    \item Have you ever programmed a microcontroller (such as Arduino, ESP32, STM32, or Raspberry Pi Pico) before? \hfill [ \ ] Yes \quad [ \ ] No
+    \item Have you ever created a circuit schematic or designed a PCB using EDA software (such as KiCad, EasyEDA, Eagle, or Altium)? \hfill [ \ ] Yes \quad [ \ ] No
+    \item Have you completed any formal electronics, embedded systems, or hardware prototyping coursework prior to this study? \hfill \mbox{[ \ ] Yes \quad [ \ ] No}
+\end{enumerate}
+\textit{Selection Rule: Eligible lab participants must answer ``Yes'' to Question 1 and ``No'' to Questions 2, 3, and 4.}
+
+\subsection*{Part 2: Post-Task Perceived Workload and Confidence Survey (Lab)}
+\textit{Instructions: Rate each statement on a 5-point Likert scale (1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree). Workload items are adapted from NASA-TLX dimensions \cite{englhardt2024exploring}.}
+
+\begin{table}[H]
+\centering
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{@{}p{0.7cm} >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{\#} & \textbf{Statement} & \textbf{Scale (1--5)} \\
+\midrule
+Q1 & The microcontroller wiring and firmware milestones were mentally demanding. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+Q2 & Translating the breadboard circuit into a 2-layer KiCad PCB was difficult to complete accurately. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+Q3 & I felt confident troubleshooting wiring, compiler, or ERC/DRC errors when they occurred. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+Q4 & I feel confident that I understand how my final circuit and firmware work internally. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+Q5 & I could independently replicate a similar sensor and PCB project in the future without external assistance. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Open-Ended Question (Experimental Group Only):} Describe any instance where the AI assistant provided misleading pinout, code, or PCB layout advice, and explain how you detected or resolved it.
+
+\subsection*{Part 3: Closed-Book Post-Task Conceptual Comprehension Quiz (Lab)}
+\textit{Instructions: Answer the following five questions without access to AI assistants, internet documentation, or your source code \cite{kazemitabaar2023studying}.}
+\begin{enumerate}
+    \item \textbf{GPIO and Signal Logic:} Which ESP32 pin did you connect to the motion sensor's output signal, and why must specific strapping or input-only pins be handled carefully on the ESP32?
+    \item \textbf{Circuit Protection:} What is the role of a current-limiting resistor or pull-up/pull-down resistor in your sensor and indicator circuit, and what happens if it is omitted?
+    \item \textbf{Local Network Communication:} Briefly trace the sequence of steps the ESP32 executes to receive an HTTP request on the local network and return the current sensor state.
+    \item \textbf{Schematic vs.\ PCB Verification:} Explain the difference between an Electrical Rule Check (ERC) and a Design Rule Check (DRC) in KiCad, giving one concrete example of an error each check catches.
+    \item \textbf{Debugging Reasoning:} Suppose your firmware compiles and uploads without errors, but the motion sensor state never changes in the serial monitor or web page. List two hardware-level checks and one firmware-level check you would perform first.
+\end{enumerate}
+
+\subsection*{Part 4: Supplementary Online Maker Community Survey (Triangulation)}
+\textit{Instructions: Distributed anonymously across DIY electronics communities (Reddit \texttt{r/esp32}, \texttt{r/arduino}, \texttt{r/PrintedCircuitBoard}, \texttt{r/electronics}, KiCad, and Hackaday forums). Responses are analyzed separately from the lab dataset.}
+
+\begin{enumerate}
+    \item \textbf{Electronics Experience Level:} How many microcontroller or custom PCB projects have you completed? \\
+    {[ \ ] 0 (Beginner) \quad [ \ ] 1--3 (Novice) \quad [ \ ] 4--10 (Intermediate) \quad [ \ ] 10+ (Advanced)}
+    \item \textbf{AI Tool Usage:} Which AI assistants do you use during microcontroller programming or PCB design? (Select all that apply.) \\
+    {[ \ ] ChatGPT \quad [ \ ] Gemini \quad [ \ ] Claude \quad [ \ ] GitHub Copilot \quad [ \ ] None / Docs only}
+    \item \textbf{Recurring AI Failure Modes:} Which AI-generated hardware errors have you encountered most frequently? (Select all that apply.) \\
+    {[ \ ] Hallucinated or invalid pinouts \quad [ \ ] Incompatible libraries \quad [ \ ] Incorrect wiring or resistor values \quad [ \ ] PCB footprint or DRC errors \quad [ \ ] None}
+\end{enumerate}
+
+\noindent\textit{Rate the following statements on a 5-point Likert scale (1 = Strongly Disagree to 5 = Strongly Agree):}
+
+\begin{table}[H]
+\centering
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{@{}p{0.7cm} >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{\#} & \textbf{Statement} & \textbf{Scale (1--5)} \\
+\midrule
+S1 & Using AI assistants noticeably reduces the time required for me to reach a working microcontroller prototype. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+S2 & AI assistants are reliable when guiding schematic capture and 2-layer PCB layout tasks. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\addlinespace[5pt]
+S3 & Using AI assistants has improved my independent understanding of electronics fundamentals rather than making me reliant on generated answers. & 1 \ 2 \ 3 \ 4 \ 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Preliminary Proof-of-Concept Prototype Documentation}
+
+This appendix provides supplementary technical details and supporting photographs of the preliminary ESP32-based DIY MP3 player prototype built specifically for this research and referenced in Section~1.1 and Section~7.2. The prototype was assembled and programmed in C++ by the researcher within a single day using Gemini Flash and Claude Opus from a zero-prior-electronics starting point, confirming the practical feasibility of scoping a controlled, single-session prototyping benchmark.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption{Summary of Preliminary Proof-of-Concept Prototype}
+\label{tab:poc_summary}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Attribute} & \textbf{Details} \\
+\midrule
+Prototype Objective & Functional breadboard-level DIY MP3 audio player with live playback UI \\
+\addlinespace[4pt]
+Core Microcontroller & ESP32-S3 development board (programmed in C/C++) \\
+\addlinespace[4pt]
+Key Peripherals & MicroSD card module, PCM5102 I2S audio DAC with 3.5mm audio output, I2C OLED status display, and five tactile control buttons \\
+\addlinespace[4pt]
+Development Approach & AI-assisted component selection, breadboard wiring, and iterative firmware debugging \\
+\addlinespace[4pt]
+Total Build Duration & Completed and verified within one day \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/esp32_overhead_layout.jpg}{%
+        \includegraphics[width=0.65\textwidth]{images/esp32_overhead_layout.jpg}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.65\textwidth}{\centering\small [Image not found yet: save photo to \texttt{docs/images/esp32\_overhead\_layout.jpg}]}}%
+    }
+    \caption{Top-down view of the dual-breadboard ESP32-S3 MP3 player prototype showing the microcontroller, microSD card module, PCM5102 I2S audio DAC, five tactile control buttons, and I2C OLED display.}
+    \label{fig:esp32_overhead}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{images/esp32_oled_ui.jpg}{%
+        \includegraphics[width=0.65\textwidth]{images/esp32_oled_ui.jpg}%
+    }{%
+        \fbox{\parbox[c][4cm][c]{0.65\textwidth}{\centering\small [Image not found yet: save photo to \texttt{docs/images/esp32\_oled\_ui.jpg}]}}%
+    }
+    \caption{Close-up of the active I2C OLED display rendering track metadata, playback progress bar, and timestamps alongside the breadboard-mounted tactile control buttons.}
+    \label{fig:esp32_oled_ui}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{images/esp32_dev_environment.jpg}
+    \caption{Integrated hardware and firmware development setup showing the custom C++ \texttt{Portable\_MP3\_Player} code and verified ESP32 flash log in Arduino IDE, a component layout sketch, and the active breadboard prototype.}
+    \label{fig:esp32_dev_env}
+\end{figure}
 
 \end{document}
