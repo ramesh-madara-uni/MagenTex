@@ -87,7 +87,7 @@ Beyond circuit reliability, a critical educational concern remains unresolved: w
 
 \subsection{Research Motivation}\label{sec:motivation}
 
-To validate the practical motivation and feasibility of this study, the researcher conducted a preliminary proof-of-concept prototyping demonstration specifically for this research. Starting with no prior formal background in electronics, the researcher used generative AI tools (specifically Gemini Flash and Claude Opus) to guide component selection, breadboard wiring, and the development and debugging of custom C++ firmware for a functional ESP32-based DIY MP3 player, successfully assembling and operating the prototype within a single day (Figure~\ref{fig:esp32_poc}). Although this proof-of-concept confirmed that generative AI can dramatically compress the initial barrier to building working hardware, it also raised pressing empirical questions: how reliably do AI-guided designs transition from breadboards to ERC/DRC-clean custom PCBs, how often do subtle hardware failures occur, and does rapid milestone completion translate into genuine, independent technical comprehension for true beginners?
+To validate the practical motivation and feasibility of this study, the researcher conducted a preliminary proof-of-concept prototyping demonstration specifically for this research. Starting with no prior formal background in electronics, the researcher used generative AI tools (specifically Gemini Flash and Claude Opus) to guide component selection, breadboard wiring, and the development and debugging of custom C++ firmware for a functional ESP32-based DIY MP3 player, successfully assembling and operating the prototype within a single day (Figure~\ref{fig:esp32_poc}). Because this demonstration focused on breadboard assembly and C++ firmware rather than custom PCB fabrication, it serves strictly as evidence of single-session firmware and wiring feasibility, not as validation of the KiCad PCB-routing time budget. Although this proof-of-concept confirmed that generative AI can dramatically compress the initial barrier to building working hardware, it also raised pressing empirical questions: how reliably do AI-guided designs transition from breadboards to ERC/DRC-clean custom PCBs, how often do subtle hardware failures occur, and does rapid milestone completion translate into genuine, independent technical comprehension for true beginners?
 
 \begin{figure}[H]
     \centering
@@ -142,6 +142,8 @@ Despite growing adoption, it remains insufficiently understood how AI assistants
 \section{Hypotheses}
 
 Because this study will employ a controlled comparative experiment with quantifiable performance and learning variables, statistical hypothesis testing is directly applicable. The \textbf{independent variable} is the prototyping workflow (AI-assisted vs.\ traditional documentation-based). The \textbf{dependent variables} are completion time (minutes), functional success rate (rubric percentage score), and closed-book conceptual comprehension score (post-task quiz percentage).
+
+Based on prior empirical evidence, $H_{11}$ is formulated as a directional (one-tailed) hypothesis because controlled software and embedded studies consistently report faster task completion with generative AI \cite{peng2023impact, englhardt2023exploring}. In contrast, $H_{12}$ and $H_{13}$ are formulated as non-directional (two-tailed) hypotheses because existing literature reports mixed effects on hardware reliability \cite{englhardt2023exploring, xu2026embedagent, xu2025eda} and novice conceptual comprehension \cite{kazemitabaar2023studying, prather2024widening}, leaving open whether AI improves or degrades these outcomes.
 
 \begin{itemize}
     \item \textbf{Speed:}
@@ -238,7 +240,7 @@ Synthesizing the literature reveals three intersecting gaps that this study dire
 This study will adopt a \textbf{convergent mixed-methods experimental design} anchored by a controlled A/B comparison (between-subjects experiment) and supplemented by an online maker community survey for triangulation. In the primary lab experiment, participants will be randomly assigned to either an \textit{Experimental Group} (AI-assisted workflow) or a \textit{Control Group} (traditional documentation-based workflow). Combining quantitative experimental metrics with qualitative error analysis, post-task feedback, and community survey responses is well-suited to this study's objectives: controlled experimentation isolates causal effects on development speed and functional success \cite{peng2023impact, englhardt2023exploring}, qualitative inspection and comprehension testing expose subtle hardware failure modes and metacognitive gaps \cite{prather2024widening}, and community survey data cross-checks whether lab observations reflect real-world hobbyist experiences.
 
 \subsection{Time Horizon}\label{sec:time_horizon}
-The study will follow a \textbf{cross-sectional time horizon}. Primary lab data will be collected during a single, standardized prototyping session (approximately 2.5 to 3 hours per participant) conducted over a four-week data collection window, with the supplementary online maker survey running concurrently during the same period. As demonstrated by the preliminary ESP32 MP3 player proof-of-concept completed within one day (Figure~\ref{fig:esp32_poc}), a scoped microcontroller and 2-layer PCB benchmark task can feasibly be executed within a single controlled session.
+The study will follow a \textbf{cross-sectional time horizon}. Primary lab data will be collected during a single, standardized prototyping session (approximately 3 hours total, comprising a 150-minute active build cap plus 30 minutes for briefing, quiz, and questionnaire) conducted over a four-week data collection window, with the supplementary online maker survey running concurrently during the same period. To keep all three milestones feasible for zero-hardware-experience beginners within 150 active minutes (budgeted approximately as 40 minutes for Milestone 1, 40 minutes for Milestone 2, and 70 minutes for Milestone 3), Milestone 3 will use a pre-configured KiCad starter template containing verified schematic symbols, PCB footprints, a fixed board outline, and a minimal four-component Bill of Materials (ESP32 header, motion sensor header, indicator LED, and current-limiting resistor). This scaffolding isolates schematic wiring, ERC verification, component placement, and 2-layer routing rather than library creation. Note that while the preliminary ESP32-S3 MP3 player proof-of-concept (Figure~\ref{fig:esp32_poc}) confirms single-session feasibility for breadboard wiring and C++ firmware, it did not include PCB layout; therefore, the KiCad timing budget will be validated during an initial dry-run before formal data collection, with Milestone 3 split into a second 90-minute session if needed.
 
 \subsection{Data Collection Methods}
 Primary data will be collected using five complementary methods:
@@ -247,7 +249,7 @@ Primary data will be collected using five complementary methods:
     \begin{itemize}
         \item \textit{Milestone 1 (Sensor Interfacing and Logic):} Connecting a motion detector sensor to an ESP32 and programming the microcontroller to read, process, and output sensor data.
         \item \textit{Milestone 2 (Network Protocol Configuration):} Programming the ESP32 to host a simple local-network web status page and configure microcontroller-based network protocols.
-        \item \textit{Milestone 3 (Hardware Layout):} Translating the breadboard circuit into a verified schematic (zero ERC errors) and a 2-layer PCB layout (zero DRC violations) in KiCad.
+        \item \textit{Milestone 3 (Hardware Layout):} Using a pre-configured KiCad project template with verified symbols, footprints, and a minimal four-component BOM, translating the breadboard circuit into a verified schematic (zero ERC errors) and a 2-layer PCB layout (zero DRC violations).
     \end{itemize}
     \item \textbf{Automated Logging and Artifact Verification:} Active completion time will be recorded per milestone (to plot the incremental learning curve) alongside total build time, while firmware builds, Electrical Rule Check (ERC) reports, and Design Rule Check (DRC) logs will be archived for objective scoring.
     \item \textbf{Post-Task Conceptual Comprehension Quiz:} Immediately following the build, participants will complete a closed-book 5-question technical quiz (without AI access) to measure actual conceptual retention rather than assisted performance \cite{kazemitabaar2023studying}.
@@ -268,7 +270,7 @@ To establish a uniform \textbf{starting point} for measuring the learning curve 
 Individuals with any prior embedded systems or PCB layout background will be excluded from the lab experiment during pre-screening to maintain a strict zero-knowledge baseline. Separately, the \textbf{supplementary online survey} will target active DIY electronics hobbyists and makers across online communities regardless of prior experience level, with experience level recorded as a demographic variable for contextual grouping.
 
 \subsection{Sampling Method}
-The study will employ \textbf{purposive sampling} to recruit $n = 20$ eligible participants who satisfy the zero-prior-knowledge inclusion criteria, followed by \textbf{stratified random assignment} (balanced by general programming familiarity) to allocate 10 participants to the Experimental Group and 10 to the Control Group. Purposive sampling ensures participants accurately represent true electronics beginners, while random group assignment minimizes selection bias. For the supplementary online maker survey, \textbf{voluntary convenience sampling} will be used to collect $n = 50$ to $100$ responses from active hobbyists and makers across online electronics communities, providing broader ecological validity alongside the tightly controlled lab sample.
+Because this is a pilot, preliminary laboratory study with limited statistical power, the study will employ \textbf{purposive sampling} to recruit $n = 20$ eligible participants who satisfy the zero-prior-knowledge inclusion criteria, followed by \textbf{stratified random assignment} (balanced by general programming familiarity) to allocate 10 participants to the Experimental Group and 10 to the Control Group. Purposive sampling ensures participants accurately represent true electronics beginners, while random assignment minimizes selection bias. For the supplementary online maker survey, \textbf{voluntary convenience sampling} will be used to collect $n = 50$ to $100$ responses from active hobbyists and makers across online electronics communities, providing broader ecological validity alongside the pilot lab sample.
 
 \subsection{Research Instruments and Measurement Scales}
 Table~\ref{tab:instruments} maps each study variable to its operational instrument, measurement scale (NOIR hierarchy), and corresponding research question. The sample \textbf{Pre-Screening Checklist and Mini Questionnaire} (combining the perceived workload/confidence Likert items and the closed-book conceptual comprehension quiz) is provided in Appendix~A.
@@ -290,7 +292,7 @@ Table~\ref{tab:instruments} maps each study variable to its operational instrume
 \toprule
 \textbf{Variable / Construct} & \textbf{Instrument} & \textbf{Scale (NOIR)} & \textbf{Operational Measurement} & \textbf{Target RQ} \\
 \midrule
-Prototyping Workflow (IV) & Group Assignment & Nominal & Binary condition: AI-Assisted (ChatGPT/Gemini) vs.\ Control (datasheets and official docs only). & MRQ \\
+Prototyping Workflow (IV) & Group Assignment & Nominal & Binary condition: AI-Assisted (single pinned LLM version + offline docs) vs.\ Control (offline datasheets and official docs only). & MRQ \\
 \addlinespace[6pt]
 Development Speed (DV) & Per-Milestone Session Timer & Ratio & Active minutes required to complete Milestone 1, Milestone 2, Milestone 3, and total build (capped at 150 min). & SRQ1 \\
 \addlinespace[6pt]
@@ -311,10 +313,15 @@ Real-World AI Usage \& Failure Trends & Online Community Survey (Reddit/Forums) 
 Quantitative and qualitative datasets will be analyzed in parallel before integration:
 \begin{itemize}
     \item \textbf{Data Cleaning and Descriptive Statistics:} Collected lab records will be screened for missing values, incomplete submissions, and timing outliers. Mean, median, standard deviation, and interquartile range will be computed for per-milestone times, total completion time, functional success scores, and comprehension quiz scores across both experimental groups.
+    \item \textbf{Handling Incomplete Builds and Timing Caps:} Participants who reach the 150-minute active cap without finishing all milestones will not be excluded (preventing survivorship bias). Their total completion time will be recorded as right-censored at 150 minutes and analyzed via non-parametric rank-based comparisons (Mann--Whitney $U$ test), reported alongside per-milestone completion rates. Partial functional credit will be awarded on the verification rubric for all milestones completed prior to timeout.
     \item \textbf{Inferential Statistical Testing:} Normality will be checked using the Shapiro--Wilk test. Depending on distribution normality, either independent-samples $t$-tests or non-parametric Mann--Whitney $U$ tests ($\alpha = 0.05$) will be used to test hypotheses $H_{01}$--$H_{03}$ on ratio-scale outcomes, while Mann--Whitney $U$ tests will compare ordinal Likert-scale workload ratings. Effect sizes (Cohen's $d$ or rank-biserial $r$) will be reported alongside $p$-values \cite{kazemitabaar2023studying}.
+    \item \textbf{Rubric Scoring and Inter-Rater Reliability:} Objective technical artifacts (firmware compilation, sensor/network execution, and KiCad ERC/DRC pass/fail logs) will be scored using a deterministic weighted checklist. For subjective evaluations---specifically open-ended quiz responses and thematic coding of AI failure modes---two raters (the researcher and a second trained reviewer) will independently score a 25\% subsample of records. Inter-rater agreement will be assessed using Cohen's kappa ($\kappa \ge 0.75$ target), with any coding discrepancies resolved through consensus discussion prior to finalizing the full dataset.
     \item \textbf{Qualitative Error and Thematic Analysis:} AI chat transcripts, KiCad ERC/DRC reports, and open-ended feedback will undergo thematic coding to build a taxonomy of recurring AI failure modes and identify indicators of over-reliance or metacognitive breakdown \cite{englhardt2023exploring, prather2024widening}.
     \item \textbf{Community Survey Triangulation:} Online survey responses will be screened for incomplete or duplicate submissions and analyzed separately using descriptive statistics (frequencies, percentages, and median Likert ratings). Reported failure patterns and perceived learning impacts will then be cross-checked against the controlled lab findings to evaluate ecological validity without contaminating the zero-baseline experimental dataset.
 \end{itemize}
+
+\subsection{Ethical Considerations, Privacy, and Lab Safety}
+All lab participants will receive an information sheet and provide written informed consent prior to participation, with explicit assurance that participation is voluntary and that they may withdraw at any point without academic penalty. To protect privacy, screen recordings, AI chat transcripts, and quiz responses will be pseudonymized using random participant codes (\texttt{P01}--\texttt{P20}), stripped of personal identifiers, stored on password-protected local encrypted storage accessible only to the researcher and supervisor, and retained strictly for academic analysis. The supplementary online survey will collect no IP addresses, usernames, or personally identifiable information. For physical lab safety, all experimental builds are restricted to low-voltage (3.3V/5V) USB-powered circuits, and the facilitator will visually inspect power and ground rail connections on each breadboard before USB power is applied to prevent short circuits or component overheating.
 
 \section{Scope of the Study}
 
@@ -324,7 +331,7 @@ To ensure methodological rigor and feasibility within the planned timeframe, thi
     \item \textbf{Target Groups:} The primary controlled lab experiment is strictly bounded to $n = 20$ undergraduate Software Technology students (such as cohorts from the University of Vocational Technology) who possess basic general-purpose programming literacy and verified zero prior hands-on experience in microcontroller programming or PCB design. Separately, the supplementary online survey targets $n = 50$ to $100$ active DIY electronics makers and hobbyists recruited via Reddit (\textbf{r/esp32}, \textbf{r/arduino}, \textbf{r/PrintedCircuitBoard}, \textbf{r/electronics}), KiCad, and Hackaday forums for real-world triangulation.
     \item \textbf{Context and Timeframe:} Lab sessions will be conducted in a controlled university computing and electronics laboratory environment over a four-week cross-sectional data collection window, with each lab participant completing a single 2.5 to 3 hour session. The online community survey will run concurrently during the same four-week window.
     \item \textbf{Hardware and Software Platform:} Experimental prototyping tasks are scoped to a single microcontroller platform (ESP32 programmed in C/C++ via Arduino IDE or PlatformIO) and a single open-source EDA tool (KiCad for schematic capture and 2-layer PCB layout).
-    \item \textbf{AI Tools and Evaluation Boundaries:} The experimental lab group will use standardized general-purpose generative AI assistants (ChatGPT or Gemini). Evaluation is restricted to three fixed competency milestones (motion sensor interfacing, local-network web status page configuration, and 2-layer PCB layout) and five core constructs: development speed, functional success rate (firmware execution and ERC/DRC checks), AI failure modes, the milestone-based learning curve, and real-world community usage trends.
+    \item \textbf{AI Condition Controls and Evaluation Boundaries:} To prevent tool variance from confounding results, the experimental lab group will use a single standardized generative AI model version (e.g., Gemini 2.5 Flash, with exact model ID and session date logged) in a fresh default chat session without custom system prompts, agentic IDE plugins, or pre-built code templates. General web search (e.g., Google, StackOverflow, Reddit) will be disabled for both groups during the lab session; both the experimental and control groups will receive the same local offline reference bundle (official ESP32 pinout diagram, motion sensor datasheet, and KiCad ERC/DRC quick-reference guide) so that AI assistance remains the sole independent variable.
 \end{itemize}
 
 \section{Limitations of the Study}
@@ -332,7 +339,7 @@ To ensure methodological rigor and feasibility within the planned timeframe, thi
 Several uncontrollable constraints may influence the interpretation and generalization of the findings:
 
 \begin{itemize}
-    \item \textbf{Lab Sample Size and Single-Site Recruitment:} Recruiting $n = 20$ experimental participants from a single university context limits statistical power and broad population generalizability, a constraint similarly noted in prior embedded and computing education lab studies \cite{englhardt2023exploring, prather2024widening}.
+    \item \textbf{Pilot Sample Size and Statistical Power:} As a preliminary pilot study, recruiting $n = 20$ experimental participants (10 per group) from a single university context limits statistical power and broad population generalizability, a constraint similarly noted in prior embedded and computing education lab studies \cite{englhardt2023exploring, prather2024widening}.
     \item \textbf{Self-Reporting and Convenience Sampling Bias:} The supplementary online community survey relies on voluntary convenience sampling and self-reported prototyping experiences, which may introduce response bias and uneven representation across maker skill levels. Analyzing the survey strictly as separate triangulation data prevents these biases from affecting the controlled zero-baseline lab results.
     \item \textbf{Short-Term Retention Only:} Because the study adopts a cross-sectional time horizon, the closed-book post-task quiz measures immediate conceptual comprehension rather than long-term skill retention over subsequent weeks or months.
     \item \textbf{Rapid LLM Evolution:} Generative AI models are updated frequently. Consequently, observed accuracy rates and hardware failure modes will represent a temporal snapshot of current LLM capabilities rather than permanent technical ceilings \cite{xu2026embedagent, prather2024widening}.
@@ -364,10 +371,10 @@ This appendix presents the sample research instruments for both the controlled l
 \subsection*{Part 1: Pre-Screening Eligibility Checklist (Lab Zero-Knowledge Baseline)}
 \textit{Instructions: Answer Yes or No to confirm eligibility for the controlled prototyping session.}
 \begin{enumerate}
-    \item Have you completed at least one introductory course or project in a general-purpose programming language (such as C, Java, or Python)? \hfill [ \ ] Yes \quad [ \ ] No
-    \item Have you ever programmed a microcontroller (such as Arduino, ESP32, STM32, or Raspberry Pi Pico) before? \hfill [ \ ] Yes \quad [ \ ] No
-    \item Have you ever created a circuit schematic or designed a PCB using EDA software (such as KiCad, EasyEDA, Eagle, or Altium)? \hfill [ \ ] Yes \quad [ \ ] No
-    \item Have you completed any formal electronics, embedded systems, or hardware prototyping coursework prior to this study? \hfill \mbox{[ \ ] Yes \quad [ \ ] No}
+    \item Have you completed at least one introductory course or project in a general-purpose programming language (such as C, Java, or Python)? \hfill $\square$ Yes \quad $\square$ No
+    \item Have you ever programmed a microcontroller (such as Arduino, ESP32, STM32, or Raspberry Pi Pico) before? \hfill $\square$ Yes \quad $\square$ No
+    \item Have you ever created a circuit schematic or designed a PCB using EDA software (such as KiCad, EasyEDA, Eagle, or Altium)? \hfill $\square$ Yes \quad $\square$ No
+    \item Have you completed any formal electronics, embedded systems, or hardware prototyping coursework prior to this study? \hfill \mbox{$\square$ Yes \quad $\square$ No}
 \end{enumerate}
 \textit{Selection Rule: Eligible lab participants must answer ``Yes'' to Question 1 and ``No'' to Questions 2, 3, and 4.}
 
@@ -401,7 +408,7 @@ Q5 & I could independently replicate a similar sensor and PCB project in the fut
 \subsection*{Part 3: Closed-Book Post-Task Conceptual Comprehension Quiz (Lab)}
 \textit{Instructions: Answer the following five questions without access to AI assistants, internet documentation, or your source code \cite{kazemitabaar2023studying}.}
 \begin{enumerate}
-    \item \textbf{GPIO and Signal Logic:} Which ESP32 pin did you connect to the motion sensor's output signal, and why must specific strapping or input-only pins be handled carefully on the ESP32?
+    \item \textbf{GPIO and Pin Constraints:} Given a standard ESP32 pinout diagram, explain why input-only pins (such as GPIO 34--39) cannot be used to drive an indicator LED, and describe the risk of connecting an active external sensor signal to a boot strapping pin (such as GPIO 0 or GPIO 12).
     \item \textbf{Circuit Protection:} What is the role of a current-limiting resistor or pull-up/pull-down resistor in your sensor and indicator circuit, and what happens if it is omitted?
     \item \textbf{Local Network Communication:} Briefly trace the sequence of steps the ESP32 executes to receive an HTTP request on the local network and return the current sensor state.
     \item \textbf{Schematic vs.\ PCB Verification:} Explain the difference between an Electrical Rule Check (ERC) and a Design Rule Check (DRC) in KiCad, giving one concrete example of an error each check catches.
@@ -413,11 +420,11 @@ Q5 & I could independently replicate a similar sensor and PCB project in the fut
 
 \begin{enumerate}
     \item \textbf{Electronics Experience Level:} How many microcontroller or custom PCB projects have you completed? \\
-    {[ \ ] 0 (Beginner) \quad [ \ ] 1--3 (Novice) \quad [ \ ] 4--10 (Intermediate) \quad [ \ ] 10+ (Advanced)}
+    {$\square$ 0 (Beginner) \quad $\square$ 1--3 (Novice) \quad $\square$ 4--10 (Intermediate) \quad $\square$ 10+ (Advanced)}
     \item \textbf{AI Tool Usage:} Which AI assistants do you use during microcontroller programming or PCB design? (Select all that apply.) \\
-    {[ \ ] ChatGPT \quad [ \ ] Gemini \quad [ \ ] Claude \quad [ \ ] GitHub Copilot \quad [ \ ] None / Docs only}
+    {$\square$ ChatGPT \quad $\square$ Gemini \quad $\square$ Claude \quad $\square$ GitHub Copilot \quad $\square$ None / Docs only}
     \item \textbf{Recurring AI Failure Modes:} Which AI-generated hardware errors have you encountered most frequently? (Select all that apply.) \\
-    {[ \ ] Hallucinated or invalid pinouts \quad [ \ ] Incompatible libraries \quad [ \ ] Incorrect wiring or resistor values \quad [ \ ] PCB footprint or DRC errors \quad [ \ ] None}
+    {$\square$ Hallucinated or invalid pinouts \quad $\square$ Incompatible libraries \quad $\square$ Incorrect wiring or resistor values \quad $\square$ PCB footprint or DRC errors \quad $\square$ None}
 \end{enumerate}
 
 \noindent\textit{Rate the following statements on a 5-point Likert scale (1 = Strongly Disagree to 5 = Strongly Agree):}
@@ -443,7 +450,7 @@ S3 & Using AI assistants has improved my independent understanding of electronic
 \clearpage
 \section{Preliminary Proof-of-Concept Prototype Documentation}
 
-This appendix provides supplementary technical details and supporting photographs of the preliminary ESP32-based DIY MP3 player prototype built specifically for this research and referenced in Section~\ref{sec:motivation} and Section~\ref{sec:time_horizon}. The prototype was assembled and programmed in C++ by the researcher within a single day using Gemini Flash and Claude Opus from a zero-prior-electronics starting point, confirming the practical feasibility of scoping a controlled, single-session prototyping benchmark.
+This appendix provides supplementary technical details and supporting photographs of the preliminary ESP32-based DIY MP3 player prototype built specifically for this research and referenced in Section~\ref{sec:motivation} and Section~\ref{sec:time_horizon}. The prototype was assembled and programmed in C++ by the researcher within a single day using Gemini Flash and Claude Opus from a zero-prior-electronics starting point, confirming the practical feasibility of scoping a controlled, single-session prototyping benchmark. Because this demonstration focused on breadboard assembly and C++ firmware rather than custom PCB fabrication, it serves strictly as evidence of single-session firmware and wiring feasibility, not as validation of the KiCad PCB-routing time budget.
 
 \begin{table}[H]
 \centering
