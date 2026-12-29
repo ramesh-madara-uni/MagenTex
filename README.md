@@ -1,4 +1,4 @@
-# LaTeX Live Preview Server
+# LaTeX Editor with Web Based Live Preview Server
 
 Local real-time LaTeX compiler and browser previewer built with **FastAPI**, **watchfiles**, **latexmk**, and **PDF.js**.
 
